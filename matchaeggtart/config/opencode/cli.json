@@ -12,6 +12,7 @@
   },
   "keybinds": {
     "session.background": "none",
-    "input.undo": "ctrl+/"
+    "input.undo": "ctrl+/",
+    "input.newline": "shift+return,ctrl+j"
   }
 }
