@@ -25,6 +25,13 @@
 ;;   :bind ("C-c C-/" . evilnc-comment-or-uncomment-lines))
 
 ;; hideshow 折叠块
+;; 注意: 原来的 `let*' 里第三个 binding 写成了 (overlay-put ov 'display ...)，
+;; 那不是合法的 binding 形式，折叠时会直接报
+;;   "`let' bindings can have only one value-form"
+;; 所以 prog-mode 里的折叠一直是坏的，这里把 overlay 设置挪回函数体。
+;; 另外原来塞在 overlay 函数里的 python 规则 / linum 兼容也一并整理了：
+;;   - python 规则挪到 :config 顶层（原来的写法只有折叠时才注册，而且会重复叠加）
+;;   - linum 兼容整段删掉（linum 自 Emacs 29 起已废弃，这里用的是 display-line-numbers）
 (use-package hideshow
   :ensure nil  ; 内置包不需要安装
   :hook (prog-mode . hs-minor-mode)  ; 在编程模式自动启用
@@ -32,42 +39,32 @@
   :config
   ;; 基本设置
   (setq hs-hide-comments-when-hiding-all nil
-	  hs-isearch-open t
-	  hs-allow-nesting t)
+        hs-isearch-open t
+        hs-allow-nesting t)
 
-  ;; 按键绑定 (使用 C-c h 前缀)
-  (define-key hs-minor-mode-map (kbd "C-c TAB") 'hs-toggle-hiding)
-  (define-key hs-minor-mode-map (kbd "C-c <left>") 'hs-hide-all)
-  (define-key hs-minor-mode-map (kbd "C-c <right>") 'hs-show-all)
+  ;; 按键绑定
+  (define-key hs-minor-mode-map (kbd "C-c TAB") #'hs-toggle-hiding)
+  (define-key hs-minor-mode-map (kbd "C-c <left>") #'hs-hide-all)
+  (define-key hs-minor-mode-map (kbd "C-c <right>") #'hs-show-all)
 
   ;; 自定义折叠显示样式
-  (setq hs-set-up-overlay 'my-hs-overlay-display)
   (defun my-hs-overlay-display (ov)
+    "把折叠起来的块显示成 ` ▶ 首行内容 ...'。"
     (when (eq 'code (overlay-get ov 'hs))
-      (let* ((start (overlay-start ov))
-			        (line (buffer-substring start (line-end-position)))
-			        (overlay-put ov 'display (concat " ▶ " (string-trim line) " ..."))))
+      (let ((start (overlay-start ov)))
+        (overlay-put ov 'display
+                     (concat " ▶ "
+                             (string-trim (buffer-substring start (line-end-position)))
+                             " ...")))))
+  (setq hs-set-up-overlay #'my-hs-overlay-display)
 
-      ;; 语言特定配置 (Python 示例)
-      (add-hook 'python-mode-hook
-		    (lambda ()
-		      (setq hs-special-modes-alist
-			      (cons '(python-mode "\\s-*\\_<\\(class\\|def\\|if\\|for\\|while\\|with\\|try\\)\\_>"
-					           nil "#"
-					           hs-c-like-adjust-block-beginning)
-			        hs-special-modes-alist))))
-
-      ;; 兼容行号显示
-      (with-eval-after-load 'linum
-		    (add-hook 'hs-minor-mode-hook
-		      (lambda () (setq-local linum-disabled t))))
-
-      :bind (:map hs-minor-mode-map
-			        ("C-c <left>" . hs-hide-all)
-			        ("C-c <right>" . hs-show-all))
-	    )
-	  )
-  )
+  ;; 语言特定配置: python 的块起始判定。
+  ;; .py 在本配置里走 python-ts-mode（见 init-treesit.el），所以两个模式都注册。
+  (dolist (mode '(python-mode python-ts-mode))
+    (add-to-list 'hs-special-modes-alist
+                 `(,mode "\\s-*\\_<\\(class\\|def\\)\\_>"
+                         nil "#"
+                         hs-c-like-adjust-block-beginning))))
 
 
 ;; crux

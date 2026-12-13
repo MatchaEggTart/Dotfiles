@@ -70,6 +70,7 @@ flycheck_*.el
 # projectiles files
 .projectile
 projects
+projects.eld
 projectile-bookmarks.eld
 projectile-frecency.eld
 

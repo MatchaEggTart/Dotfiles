@@ -75,10 +75,37 @@
   ;; (nerd-icons-font-family "Symbols Nerd Font Mono")
   )
 
+;; 项目列表后端（projectile）
+;; 注意: 这份配置同时用到两套
+;;   - projectile: 给 dashboard 提供 Projects 列表
+;;   - project.el (内置): C-x p 系列快捷键
+;; 两边的状态文件各自独立: projectile 的记在 projectile-bookmarks.eld,
+;; project.el 的记在 projects.eld, 都在 .gitignore 里, 不会进仓库。
 (use-package projectile
+  ;; 必须 :demand: 否则 projectile-mode 要等到某处首次调用 projectile 才被打开,
+  ;; 启动时状态不确定 (dashboard 渲染 Projects 时才会触发)
+  :demand t
   :config
   (projectile-mode +1)
   )
+
+;; 内置的按键提示: 按下前缀键 (C-x / C-c ...) 后延迟几秒弹出「接下来能按什么」。
+;; 注意: 2026-12-14 升级时加上, 结果一弹出就卡死 (按键提示出现后 Emacs 僵住,
+;; 实测主线程 95% CPU、无系统调用 = 纯 Lisp 死循环, 疑似遍历某个 keymap 时不收敛)。
+;; 因为 `keycast' 已经在 mode-line 显示「刚按了什么」, 这里先 :disabled 掉;
+;; 想再用就删掉 :disabled 这一行, 顺便确认是不是哪个包的 keymap 有环。
+(use-package which-key
+  :disabled
+  :ensure nil
+  :hook (after-init . which-key-mode)
+  :config
+  (setq which-key-idle-delay 0.4
+        which-key-idle-secondary-delay 0.05))
+
+;; Wayland 桌面下的平滑滚动 (触控板和滚轮都更跟手)
+(use-package pixel-scroll
+  :ensure nil
+  :hook (after-init . pixel-scroll-precision-mode))
 
 ;; 启动
 (use-package dashboard
@@ -95,7 +122,7 @@
   (setq dashboard-show-shortcuts t)          			;; 显示快捷键提示
   ;; (setq dashboard-set-heading-icons t)       	;; 标题使用图标（需要 all-the-icons）
   (setq dashboard-set-init-info t) 								;; 显示加载了多少个包
-  (setq dashboard-projects-backend 'projectile)  	;; 读者可以暂时注释掉这一行，等安装了 projectile 后再使用
+  (setq dashboard-projects-backend 'projectile)  	;; 用 projectile 的项目列表（C-x p 仍走内置 project.el）
   (setq dashboard-startup-banner 'official)    		;; 也可以自定义图片
   (setq dashboard-items '((recents  . 5)        	;; 显示多少个最近文件
                            ;; (bookmarks . 5)     ;; 显示多少个最近书签
@@ -147,13 +174,27 @@
   )
 
 ;; 代码更多颜色
+;; 注意: 不能直接把 `color-identifiers-mode' 挂到 prog-mode-hook 上。
+;; 它会在 emacs-lisp-mode 里也自动打开, 而它那个 elisp 解析器处理不了
+;;     (let ((top (make-symbol "def")) (let (make-symbol "let"))) ...)
+;; 这种现代写法 (magit 里到处都是), 一碰就报
+;;     Wrong type argument: listp, "let"
+;; 而 `package-install' / `package-upgrade' 生成 autoloads 时正是用 emacs-lisp-mode
+;; 逐个打开包的源码, 于是装包必然失败、只在磁盘上留下半装目录。
+;; (这就是当初 magit 装完缺 magit-autoloads.el 的真正原因。)
+;; 所以 lisp 系模式一律跳过, 其他语言照旧。
+(defun my-color-identifiers-maybe-enable ()
+  "在 prog-mode 里开启彩色标识符, 但 lisp 系模式除外。"
+  (unless (derived-mode-p 'lisp-data-mode 'lisp-mode 'emacs-lisp-mode)
+    (color-identifiers-mode 1)))
+
 (use-package color-identifiers-mode
   :commands (color-identifiers-mode
               global-color-identifiers-mode
               color-identifiers:refresh)
   :init
   (setq color-identifiers:num-colors 10)
-  :hook (prog-mode . color-identifiers-mode)
+  :hook (prog-mode . my-color-identifiers-maybe-enable)
   )
 
 ;; mode-line 显示 文件大小

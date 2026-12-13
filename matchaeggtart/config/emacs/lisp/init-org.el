@@ -27,8 +27,9 @@
 ;; ============================================================================
 
 (use-package org
-  ;; :diminish 隐藏 mode-line 上显示的 "Org" 文字，让状态栏更简洁
-  :diminish org-indent-mode
+  ;; :delight 隐藏 mode-line 上显示的 "Org" 文字，让状态栏更简洁
+  ;; （原来写的是 :diminish，但 diminish 包没装，use-package 会静默跳过）
+  :delight org-indent-mode
 
   ;; :hook 当进入 org-mode 时自动启用这些 minor-mode
   ;; - org-indent-mode: 标题缩进显示（显示层级结构）
@@ -107,9 +108,10 @@
   ;; org-ellipsis: 折叠时显示的省略号，▾ 是实心小三角
   (setq org-ellipsis " ▾")
 
-  ;; org-catch-invisible-edits: 'show-and-error 在折叠/不可见处编辑时先报错,
+  ;; org-fold-catch-invisible-edits: 'show-and-error 在折叠/不可见处编辑时先报错,
   ;;   避免误删被折叠掉的文字 (比默认的 nil 安全很多)
-  (setq org-catch-invisible-edits 'show-and-error)
+  ;;   (旧名 org-catch-invisible-edits 自 Org 9.6 起已废弃)
+  (setq org-fold-catch-invisible-edits 'show-and-error)
 
   ;; org-special-ctrl-a/e: t 让 C-a / C-e 在标题行更聪明
   ;;   C-a 第一次跳到标题文字开头, 再按一次才到行首; C-e 同理

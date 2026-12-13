@@ -1,2 +1,2 @@
 # emacs
-emacs configuration for emacs 29
+emacs configuration for emacs 31

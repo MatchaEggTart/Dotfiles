@@ -17,7 +17,10 @@
  		       css-mode-hook
  		       tsx-ts-mode-hook
 		       ) . emmet-mode)
-  :bind (("C-j" . emmet-expand-line))
+  ;; C-j 不用在这里绑: emmet-mode 自己的 keymap (emmet-mode-keymap) 里已经
+  ;; 把 C-j / C-<return> 绑到 emmet-expand-line 了, 只在 emmet-mode 生效的模式里
+  ;; 才起作用。原来这里写的是全局 ("C-j" . emmet-expand-line), 结果 shell / python
+  ;; 里按 C-j 也会去展开 emmet, 把全局键抢掉了。
   :config
   (setq emmet-indent-after-insert nil
     emmet-indentation 2)

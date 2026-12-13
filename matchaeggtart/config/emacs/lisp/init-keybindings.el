@@ -42,10 +42,10 @@
 (global-set-key (kbd "<f6>") 'open-init-file)
 
 ;; 打开配置文件
-(defun open-config-folder()
+(defun open-config-folder ()
+  "打开本配置的 lisp 目录。"
   (interactive)
-  (dired "~/.config/emacs/lisp/")
-  )
+  (dired (expand-file-name "lisp" user-emacs-directory)))
 
 (global-set-key (kbd "<f7>") 'open-config-folder)
 
@@ -57,11 +57,13 @@
 
 (global-set-key (kbd "<f8>") 'recentf-open-files)
 
-;; 打开 Worpspace
-(defun open-workspace()
+;; 打开 Workspace
+;; 注意: 原来写的是字面量 "$HOME/Workspace/", dired 不会展开 $HOME,
+;; 会去找一个名叫 "$HOME" 的相对路径, 等于直接报错。
+(defun open-workspace ()
+  "打开 ~/Workspace。"
   (interactive)
-  (dired "$HOME/Workspace/")
-  )
+  (dired (expand-file-name "~/Workspace/")))
 
 (global-set-key (kbd "<f9>") 'open-workspace)
 

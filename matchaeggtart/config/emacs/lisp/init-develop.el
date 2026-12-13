@@ -104,18 +104,33 @@
   (setq quickrun-focus-p nil)
   )
 
-;; format-all-the-code
-(use-package format-all
-  :ensure t
-  :commands format-all-mode
-  :hook (prog-mode . format-all-mode)
+;; 保存时自动格式化 (apheleia)
+;; 换掉了原来的 format-all: apheleia 是异步的, 保存时不会把 UI 卡住, 而且还在
+;; 活跃维护 (format-all 停在 0.6.0 好几年了)。只对下面配了 formatter 的语言生效,
+;; markdown / org 故意不配 —— 手写排版被 prettier 重排一遍会面目全非。
+(use-package apheleia
+  :pin melpa
+  ;; 必须 :demand: 下面是 :config 里装的 global mode, 延迟加载的话保存时根本不会格式化
+  :demand t
+  ;; 手动全量格式化 (原来 format-all 的 C-c f)
+  :bind ("C-c f" . apheleia-format-buffer)
   :config
-  (setq-default format-all-formatters
-    '(("C"     (astyle "--mode=c"))
-       ("Shell" (shfmt "-i" "4" "-ci"))
-		   ))
-  :bind ("C-c f" . #'format-all-region-or-buffer)
-  )
+  ;; 默认值里 python 用 black (本机没装), sh-mode 干脆没配, 这里按实际装的工具补上。
+  ;; append 在 alist 前面, 所以同名条目优先用这里的。
+  (setq apheleia-mode-alist
+        (append '((sh-mode          . shfmt)
+                  (bash-ts-mode     . shfmt)
+                  (python-mode      . ruff)
+                  (python-ts-mode   . ruff))
+                apheleia-mode-alist))
+
+  ;; shfmt: 默认实现刻意不带 parser/printer 参数, 以便尊重 .editorconfig;
+  ;; 但你原来就是固定 -i 4 -ci, 这里保留那个行为。
+  (setf (alist-get 'shfmt apheleia-formatters)
+        '("shfmt" "-i" "4" "-ci" "-filename" filepath "-"))
+
+  (apheleia-global-mode 1))
+
 
 (provide 'init-develop)
 

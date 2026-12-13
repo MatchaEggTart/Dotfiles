@@ -22,6 +22,7 @@
 (require 'init-search)
 (require 'init-edit)
 (require 'init-develop)
+(require 'init-git)
 (require 'init-org)
 (require 'init-markdown)
 (require 'init-web)
