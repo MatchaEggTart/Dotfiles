@@ -23,6 +23,7 @@
 (require 'init-edit)
 (require 'init-develop)
 (require 'init-git)
+(require 'init-ai)
 (require 'init-org)
 (require 'init-markdown)
 (require 'init-web)
