@@ -26,6 +26,12 @@
 ;; Org Mode 核心配置
 ;; ============================================================================
 
+;; `:delight` 关键字只负责调 `delight` 函数, 不会自动安装 delight 包本身;
+;; 新机器上如果没人 :ensure 它, 隐藏 mode-line 的模式名会静默失效。
+(use-package delight
+  :pin gnu          ; delight 在 GNU ELPA (melpa 没有)
+  :ensure t)
+
 (use-package org
   ;; :delight 隐藏 mode-line 上显示的 "Org" 文字，让状态栏更简洁
   ;; （原来写的是 :diminish，但 diminish 包没装，use-package 会静默跳过）
