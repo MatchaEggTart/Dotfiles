@@ -1,9 +1,10 @@
 ---
 name: study
 description: >
-  有状态的教学工作区。当用户要开始学一个新主题、要继续上一课、或说「接着学 / 下一课 /
-  讲讲 X / 我不懂 Y」时使用。以当前目录为教学工作区，维护 MISSION.md、learning-records/、
-  docs/lessons/，并把被证据支持过的教法跨工作区沉淀到 HABITS.md。
+  有状态的教学工作区。在以下情况使用：用户要开始学一个新主题；或在已有教学工作区里说
+  「继续 / 接着学 / 下一课 / 讲讲 X / 我不懂 Y」。新概念随手问不属于这类，直接答，不启用。
+  以当前目录为教学工作区，维护 MISSION.md、learning-records/、docs/lessons/，并把被证据
+  支持过的教法跨工作区沉淀到 HABITS.md。
 ---
 
 # Study
@@ -84,9 +85,12 @@ description: >
    **一课 ≤ 3 个新概念、≤ 10 道题。** 超了就拆，拆课的成本远低于补课的成本：
    塞太满的那节课，学生的首测会烂，而烂的是课的设计，不是学生。
 5. 让它落在一个**可检验的动作**上：跑一段代码、答一组题、做一个手势。
-   答案要能自动或立即校验。
-6. 用户做完之后，**有证据才**写 `learning-records/`（什么不算见
-   [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md) 的「什么不算」），
+   答案要能自动或立即校验。同时定下**复测间隔**（默认 3 天后重做同一批题）——
+   间隔不能只是个原则，要成为课里一个具体的日子。
+6. **没通过不往前走。** 没过就停在这一课：按具体错法加针对性补丁题（优先换成非选择题，
+   不是把整节重讲）→ 只跑补测 → 通过才写下一课。
+7. 用户做完之后，**有证据才**写 `learning-records/`（什么不算见
+   [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md) 的「什么不算」；补测结果也写进去），
    并在有证据时更新 `HABITS.md`。
 
 ## 画像（HABITS.md）
@@ -95,8 +99,8 @@ description: >
 部分，也是唯一会漂的部分 —— 所以每条都要能被检验。
 
 **证据规则。** 每条画像必须锚定一个发生过的事件：用户实跑通过、答对验证题、或明确说过某句
-评价。合法锚点：`docs/lessons/0003-...`、`learning-records/0003-...`、用户原话。
-锚点要带工作区前缀（`maths-notes/learning-records/0005-...`），否则跨工作区无从核对。
+评价。合法锚点：`maths-notes/docs/lessons/0003-...`、`maths-notes/learning-records/0003-...`、
+用户原话。锚点要带工作区前缀，否则跨工作区无从核对。
 
 **不合法**：你自己的判断（「我觉得这样讲更清楚」）。「用户读着顺」和「用户学会了」在对话记录
 里长得一模一样，前者不能当证据。**计划、偏好、产物**也不是证据：一份 roadmap 说「打算这样学」
@@ -141,3 +145,13 @@ description: >
 - 每节课推荐**一个**一手来源去读或看。
 - 结尾提醒用户可以追问 —— 你是他们的老师。
 - 链接到相关的课和速查表。
+
+### 出处（要深挖时翻）
+
+- Bjork & Bjork (2011) *Making Things Hard on Yourself, but in a Good Way* —— 合意困难、
+  存储强度：https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf
+- Roediger & Karpicke (2006) *Test-Enhanced Learning* —— 提取练习优于重复阅读：
+  https://doi.org/10.1111/j.1467-9280.2006.01693.x
+- Dunlosky et al. (2013) *Improving Students' Learning With Effective Learning Techniques*
+  —— 十种常见学习法的证据强度综述：
+  https://journals.sagepub.com/doi/10.1177/1529100612453266

@@ -27,22 +27,58 @@
 ## 候选
 
 不够三条、但已经出现了的规律放这里。凑满三条就移进下面的正式段落，锚点一起搬走。
+每条写 `证据强度` 和 `进度：n/3` 两行，别挤成一行。
 
 **把「该背的规则」换成「可执行的动作」**
 方向/符号类错误背口诀没用，换成一步能自己算出答案的动作，错了立刻能发现。
 证据：`maths-notes/learning-records/0005-lines-fail.md`（斜率「算完两秒回代」）、
 `maths-notes/learning-records/0006-common-functions-fail.md`（平移「追关键点」、端点「代两个大数」）
-证据强度：观察 · 2/3
+证据强度：观察
+进度：2/3
 
 **「不熟」和「不知道」要分开处理**
 不熟加限时，不知道加补课。用错药比不治更贵。
-证据：`maths-notes/learning-records/0005-lines-fail.md`（1.5 结案：修掉「不知道」之后速度自己回来）
-证据强度：观察 · 1/3
+证据：`maths-notes/learning-records/0005-lines-fail.md`（1.5 结案：修掉「不知道」之后速度自己回来）、
+`maths-notes/learning-records/0002-inverse-functions-pass.md`（不是不会，是慢 → 构造题加时限）
+证据强度：观察
+进度：2/3
 
 **不会就直接说不会，这个行为要保护**
 他遇到不会的题会写「不懂」，不蒙、不空着。别把它当态度问题纠正。
 证据：`maths-notes/learning-records/0003-composition.md`
-证据强度：观察 · 1/3
+证据强度：观察
+进度：1/3
+
+**中间值当最终答案 → 写成分式，别在脑子里分步**
+两次把算式里的中间值（x 差或 y 差）当成最终答案。共同点：没把 m 当一个分式看。
+证据：`maths-notes/learning-records/0005-lines-fail.md`（1.5-1 答 2、1.5-15 答 6）
+证据强度：观察
+进度：2/3
+
+**验收不能只看正确率**
+选择题会被位置惯性污染；答对也不等于用对方法。判断题附一句话理由，概念优先用符号输入或填空验证。
+证据：`maths-notes/learning-records/0004-parity.md`、`maths-notes/learning-records/0002-inverse-functions-pass.md`
+证据强度：观察
+进度：2/3
+
+**判分要接受等价写法，别把格式判成错**
+他写过程（整条等式）、把数写成坐标，都被严格判分器误判过。数学上等价就是对的。
+证据：`maths-notes/learning-records/0001-functions-pass.md`（6/7 实为 7/7）、
+`maths-notes/learning-records/0005-lines-fail.md`（`(0,-7)` 被判错）
+证据强度：观察
+进度：2/3
+
+**用户自述的卡点只是线索，真实卡点看记录**
+他觉得慢，但不知道慢在流程上；他说「6-2 算成 3」，真问题却是把中间值当答案。逐题耗时和原话比自述准。
+证据：`maths-notes/learning-records/0002-inverse-functions-pass.md`、`maths-notes/learning-records/0005-lines-fail.md`
+证据强度：观察
+进度：2/3
+
+**错答是另一题的正确答案 → 索引错 → 复习按「易混对」成组**
+知识在，只是索引错了。以后复习把易混的成对出，而不是单题重复。
+证据：`maths-notes/learning-records/0005-lines-fail.md`
+证据强度：观察
+进度：1/3
 
 ## 通用
 
