@@ -77,13 +77,16 @@ export ZSH_COMPDUMP="$HOME/.cache/zsh/compdump"
 plugins=(
   git
   fzf
-  autojump
 
   zsh-autosuggestions
+  fzf-tab
   zsh-syntax-highlighting
 )
 
 source $ZSH/oh-my-zsh.sh
+
+# zoxide: z <dir> 快速跳转，zi 交互选择
+eval "$(zoxide init zsh)"
 
 # User configuration
 
