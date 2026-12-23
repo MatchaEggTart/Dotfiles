@@ -32,7 +32,7 @@ sudo pacman -S --needed \
     astyle clang ripgrep shfmt \
     md4c libvterm cmake gcc libtool make \
     wl-clipboard tree-sitter-markdown \
-    opencode
+    # opencode
 
 # ----------------------------------------------------------------------------
 # 3. pipx 工具
